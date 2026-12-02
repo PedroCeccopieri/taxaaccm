@@ -1,0 +1,44 @@
+name: Atualizar base da simulação
+
+on:
+  schedule:
+    - cron: "17 6 * * *"   # todo dia às 03:17 (Brasília)
+  workflow_dispatch:
+    inputs:
+      max_fetch:
+        description: "Máximo de competições (vários dias) a buscar nesta execução"
+        default: "1500"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Gerar docs/data/competitions.json
+        env:
+          MAX_FETCH: ${{ github.event.inputs.max_fetch || '1500' }}
+        run: python scripts/build_data.py
+
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898732+github-actions[bot]@users.noreply.github.com"
+          git add docs/data
+          git diff --cached --quiet || git commit -m "Atualiza base da simulação"
+          git push

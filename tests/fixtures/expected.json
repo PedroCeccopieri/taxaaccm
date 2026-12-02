@@ -1,0 +1,18 @@
+{
+ "official": {
+  "days": {
+   "2026-10-17": 4,
+   "2026-10-18": 2
+  },
+  "competitorDays": 6,
+  "competitors": 4
+ },
+ "registrations": {
+  "days": {
+   "2026-10-17": 4,
+   "2026-10-18": 3
+  },
+  "competitorDays": 7,
+  "competitors": 4
+ }
+}

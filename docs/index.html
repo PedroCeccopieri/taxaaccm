@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calculadora da Taxa ACCM</title>
+  <meta name="description" content="Calcule a taxa ACCM de uma competição da WCA ou simule o valor de uma competição nova.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231f6f4a'/><g fill='%23fff'><rect x='6' y='6' width='6' height='6' rx='1'/><rect x='13' y='6' width='6' height='6' rx='1'/><rect x='20' y='6' width='6' height='6' rx='1'/><rect x='6' y='13' width='6' height='6' rx='1'/><rect x='13' y='13' width='6' height='6' rx='1' fill='%23f2c14e'/><rect x='20' y='13' width='6' height='6' rx='1'/><rect x='6' y='20' width='6' height='6' rx='1'/><rect x='13' y='20' width='6' height='6' rx='1'/><rect x='20' y='20' width='6' height='6' rx='1'/></g></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="wrap">
+      <h1>Calculadora da Taxa ACCM</h1>
+      <p class="sub">Taxa cobrada por competidor, por dia em que ele compete. Dados da WCA.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="taxa-linha">
+      <label for="taxa">Taxa por competidor/dia</label>
+      <div class="moeda"><span>R$</span><input id="taxa" type="number" min="0" step="0.05" value="1.50" inputmode="decimal"></div>
+    </section>
+
+    <nav class="abas" role="tablist">
+      <button role="tab" id="aba-calc" aria-selected="true" aria-controls="painel-calc">Calcular competição</button>
+      <button role="tab" id="aba-sim" aria-selected="false" aria-controls="painel-sim">Simular competição nova</button>
+    </nav>
+
+    <!-- ------------------------------------------------------------ calcular -->
+    <section id="painel-calc" role="tabpanel" aria-labelledby="aba-calc" class="painel">
+      <form id="form-calc" class="linha-form" autocomplete="off">
+        <div class="campo cresce">
+          <label for="comp">ID ou link da competição</label>
+          <input id="comp" placeholder="ex.: PartageOpen2026" required>
+        </div>
+        <button type="submit" class="primario" id="btn-calc">Calcular</button>
+      </form>
+      <p class="dica">Funciona para competições passadas (resultados oficiais), em andamento (resultados sincronizados do WCA Live)
+        e futuras (estimativa pelas inscrições aceitas).</p>
+      <div id="saida-calc" aria-live="polite"></div>
+    </section>
+
+    <!-- ------------------------------------------------------------ simular -->
+    <section id="painel-sim" role="tabpanel" aria-labelledby="aba-sim" class="painel" hidden>
+      <form id="form-sim" class="grade-form" autocomplete="off">
+        <div class="campo"><label for="dias">Dias de competição</label>
+          <input id="dias" type="number" min="1" max="10" value="2" required></div>
+        <div class="campo"><label for="qtd">Competidores esperados</label>
+          <input id="qtd" type="number" min="1" value="75" required></div>
+        <div class="campo"><label for="pais">Comparar com</label>
+          <select id="pais"><option value="">Todos os países</option></select></div>
+        <div class="campo"><label for="desde">Período</label>
+          <select id="desde">
+            <option value="">Todas as épocas</option>
+            <option value="2019">Desde 2019</option>
+            <option value="2022" selected>Desde 2022</option>
+            <option value="2024">Desde 2024</option>
+          </select></div>
+        <div class="campo"><label for="minimo">Mínimo de competições</label>
+          <input id="minimo" type="number" min="1" max="200" value="15"></div>
+      </form>
+      <div id="saida-sim" aria-live="polite"><p class="carregando">Carregando base de competições…</p></div>
+    </section>
+  </main>
+
+  <footer class="wrap rodape">
+    <p>Dados: <a href="https://www.worldcubeassociation.org/" target="_blank" rel="noopener">World Cube Association</a>.
+      <span id="base-info"></span>
+      Código: <a href="https://github.com/PedroCeccopieri/taxaaccm" target="_blank" rel="noopener">GitHub</a>.</p>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

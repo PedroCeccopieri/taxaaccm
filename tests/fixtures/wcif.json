@@ -1,0 +1,242 @@
+{
+ "formatVersion": "1.1",
+ "id": "TestOpen2026",
+ "name": "Test Open 2026",
+ "persons": [
+  {
+   "registrantId": 1,
+   "wcaId": "2020AAAA01",
+   "name": "A",
+   "registration": {
+    "status": "accepted",
+    "eventIds": [
+     "333",
+     "333fm"
+    ],
+    "isCompeting": true
+   },
+   "assignments": []
+  },
+  {
+   "registrantId": 2,
+   "wcaId": "2020BBBB01",
+   "name": "B",
+   "registration": {
+    "status": "accepted",
+    "eventIds": [
+     "333",
+     "222"
+    ],
+    "isCompeting": true
+   },
+   "assignments": [
+    {
+     "activityId": 32,
+     "assignmentCode": "competitor",
+     "stationNumber": null
+    }
+   ]
+  },
+  {
+   "registrantId": 3,
+   "wcaId": "2020CCCC01",
+   "name": "C",
+   "registration": {
+    "status": "accepted",
+    "eventIds": [
+     "333",
+     "333fm"
+    ],
+    "isCompeting": true
+   },
+   "assignments": []
+  },
+  {
+   "registrantId": 4,
+   "wcaId": "2020DDDD01",
+   "name": "D",
+   "registration": {
+    "status": "accepted",
+    "eventIds": [
+     "333",
+     "222"
+    ],
+    "isCompeting": true
+   },
+   "assignments": [
+    {
+     "activityId": 31,
+     "assignmentCode": "competitor",
+     "stationNumber": null
+    }
+   ]
+  },
+  {
+   "registrantId": 5,
+   "wcaId": null,
+   "name": "E",
+   "registration": {
+    "status": "pending",
+    "eventIds": [
+     "333"
+    ],
+    "isCompeting": true
+   },
+   "assignments": []
+  }
+ ],
+ "events": [
+  {
+   "id": "333",
+   "rounds": [
+    {
+     "id": "333-r1",
+     "results": []
+    },
+    {
+     "id": "333-r2",
+     "results": []
+    }
+   ]
+  },
+  {
+   "id": "222",
+   "rounds": [
+    {
+     "id": "222-r1",
+     "results": []
+    }
+   ]
+  },
+  {
+   "id": "333fm",
+   "rounds": [
+    {
+     "id": "333fm-r1",
+     "results": []
+    }
+   ]
+  }
+ ],
+ "schedule": {
+  "startDate": "2026-10-17",
+  "numberOfDays": 2,
+  "venues": [
+   {
+    "id": 1,
+    "name": "V",
+    "timezone": "America/Sao_Paulo",
+    "rooms": [
+     {
+      "id": 1,
+      "name": "R",
+      "activities": [
+       {
+        "id": 10,
+        "name": "333-r1",
+        "activityCode": "333-r1",
+        "startTime": "2026-10-17T13:00:00Z",
+        "endTime": "2026-10-17T13:00:00Z",
+        "childActivities": [
+         {
+          "id": 11,
+          "name": "333-r1-g1",
+          "activityCode": "333-r1-g1",
+          "startTime": "2026-10-17T13:00:00Z",
+          "endTime": "2026-10-17T13:00:00Z",
+          "childActivities": [],
+          "extensions": []
+         }
+        ],
+        "extensions": []
+       },
+       {
+        "id": 30,
+        "name": "222-r1",
+        "activityCode": "222-r1",
+        "startTime": "2026-10-17T15:00:00Z",
+        "endTime": "2026-10-17T15:00:00Z",
+        "childActivities": [
+         {
+          "id": 31,
+          "name": "222-r1-g1",
+          "activityCode": "222-r1-g1",
+          "startTime": "2026-10-17T15:00:00Z",
+          "endTime": "2026-10-17T15:00:00Z",
+          "childActivities": [],
+          "extensions": []
+         }
+        ],
+        "extensions": []
+       },
+       {
+        "id": 20,
+        "name": "333fm-r1-a1",
+        "activityCode": "333fm-r1-a1",
+        "startTime": "2026-10-17T18:00:00Z",
+        "endTime": "2026-10-17T18:00:00Z",
+        "childActivities": [],
+        "extensions": []
+       },
+       {
+        "id": 21,
+        "name": "333fm-r1-a2",
+        "activityCode": "333fm-r1-a2",
+        "startTime": "2026-10-18T02:30:00Z",
+        "endTime": "2026-10-18T02:30:00Z",
+        "childActivities": [],
+        "extensions": []
+       },
+       {
+        "id": 40,
+        "name": "other-lunch",
+        "activityCode": "other-lunch",
+        "startTime": "2026-10-18T15:00:00Z",
+        "endTime": "2026-10-18T15:00:00Z",
+        "childActivities": [],
+        "extensions": []
+       },
+       {
+        "id": 33,
+        "name": "222-r1",
+        "activityCode": "222-r1",
+        "startTime": "2026-10-18T12:00:00Z",
+        "endTime": "2026-10-18T12:00:00Z",
+        "childActivities": [
+         {
+          "id": 32,
+          "name": "222-r1-g2",
+          "activityCode": "222-r1-g2",
+          "startTime": "2026-10-18T12:00:00Z",
+          "endTime": "2026-10-18T12:00:00Z",
+          "childActivities": [],
+          "extensions": []
+         }
+        ],
+        "extensions": []
+       },
+       {
+        "id": 22,
+        "name": "333fm-r1-a3",
+        "activityCode": "333fm-r1-a3",
+        "startTime": "2026-10-18T13:00:00Z",
+        "endTime": "2026-10-18T13:00:00Z",
+        "childActivities": [],
+        "extensions": []
+       },
+       {
+        "id": 12,
+        "name": "333-r2",
+        "activityCode": "333-r2",
+        "startTime": "2026-10-18T17:00:00Z",
+        "endTime": "2026-10-18T17:00:00Z",
+        "childActivities": [],
+        "extensions": []
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}
