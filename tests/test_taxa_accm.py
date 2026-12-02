@@ -52,10 +52,12 @@ def test_simulacao():
         {"id": f"C{i}", "country": "Brazil", "start": "2024-01-01", "days": 2,
          "competitors": 70 + i, "competitorDays": int((70 + i) * 1.6)}
         for i in range(10)
-    ] + [{"id": "X", "country": "Brazil", "start": "2024-01-01", "days": 1, "competitors": 75, "competitorDays": 75}]
+    ] + [{"id": "X", "country": "Brazil", "start": "2024-01-01", "days": 1, "competitors": 75, "competitorDays": 75},
+         {"id": "FMCAmericas", "country": "XM", "start": "2024-01-01", "days": 2, "competitors": 75, "competitorDays": 120}]
     s = t.simulacao(2, 75, base=base, minimo=3)
     assert {c["id"] for c in s["semelhantes"]} == {"C4", "C5", "C6"}
     assert abs(s["dias_por_competidor"] - 1.6) < 0.02
+    assert t.multiplos_locais("XO") and t.multiplos_locais("XS") and not t.multiplos_locais("Brazil")
 
 
 def test_brl():

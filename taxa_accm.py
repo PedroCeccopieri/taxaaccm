@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import statistics
 from collections import defaultdict
 from dataclasses import dataclass, field
@@ -310,6 +311,13 @@ def calculate(comp_id: str, taxa_por_pessoa: float = TAXA_POR_PESSOA, session=No
 # Simulação
 # --------------------------------------------------------------------------- #
 
+def multiplos_locais(pais: str | None) -> bool:
+    """Competições em vários locais ao mesmo tempo (ex.: FMC Americas) usam países
+    fictícios da WCA: XA (Ásia), XE (Europa), XF (África), XM (Américas),
+    XN (América do Norte), XO (Oceania), XS (América do Sul), XW (Mundo)."""
+    return bool(re.fullmatch(r"X[A-Z]", pais or ""))
+
+
 def carregar_base(caminho_ou_url: str = DADOS_URL) -> list[dict]:
     """Lê a base pré-calculada (gerada por scripts/build_data.py)."""
     if caminho_ou_url.startswith("http"):
@@ -334,11 +342,13 @@ def simulacao(
 
     Procura competições com o mesmo número de dias e número de competidores
     dentro de uma janela ±k, aumentando k até achar pelo menos `minimo` competições.
+    Competições em vários locais (XA, XE, XM, XO, XS...) ficam de fora.
     """
     base = base if base is not None else carregar_base()
     candidatas = [
         c for c in base
         if c["days"] == dias and c["competitorDays"]
+        and not multiplos_locais(c["country"])
         and (pais is None or c["country"] == pais)
         and (desde is None or int(c["start"][:4]) >= desde)
     ]

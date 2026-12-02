@@ -193,6 +193,10 @@ export function extrairId(texto) {
 
 // ------------------------------------------------------------------ simulação
 
+// Competições em vários locais ao mesmo tempo (ex.: FMC Americas) usam países fictícios
+// da WCA: XA, XE, XF, XM, XN, XO, XS, XW.
+export const multiplosLocais = (pais) => /^X[A-Z]$/.test(pais || "");
+
 export function carregarBase(json) {
   const f = json.fields;
   return json.rows.map((r) => Object.fromEntries(f.map((k, i) => [k, r[i]])));
@@ -205,7 +209,7 @@ const mediana = (xs) => {
 };
 
 export function simular(base, { dias, competidores, taxa = TAXA_POR_PESSOA, minimo = 10, pais = null, desde = null }) {
-  const cand = base.filter((c) => c.days === dias && c.competitorDays
+  const cand = base.filter((c) => c.days === dias && c.competitorDays && !multiplosLocais(c.country)
     && (!pais || c.country === pais) && (!desde || Number(c.start.slice(0, 4)) >= desde));
   if (!cand.length) return null;
   cand.sort((a, b) => Math.abs(a.competitors - competidores) - Math.abs(b.competitors - competidores));

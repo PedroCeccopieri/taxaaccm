@@ -1,4 +1,4 @@
-import { calcular, extrairId, carregarBase, simular } from "./accm.js";
+import { calcular, extrairId, carregarBase, simular, multiplosLocais } from "./accm.js";
 
 const $ = (id) => document.getElementById(id);
 const brl = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
@@ -110,7 +110,8 @@ function iniciarSimulacao() {
     .then((json) => {
       base = carregarBase(json);
       const contagem = {};
-      for (const c of base) if (c.competitorDays) contagem[c.country] = (contagem[c.country] || 0) + 1;
+      for (const c of base)
+        if (c.competitorDays && !multiplosLocais(c.country)) contagem[c.country] = (contagem[c.country] || 0) + 1;
       const paises = Object.keys(contagem).sort((a, b) => contagem[b] - contagem[a]);
       const sel = $("pais");
       for (const p of paises) sel.add(new Option(p === "Brazil" ? "Brasil" : p, p));

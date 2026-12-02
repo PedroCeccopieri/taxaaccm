@@ -37,7 +37,7 @@ RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ))
 
 from taxa_accm import (  # noqa: E402
-    Cronograma, Resultado, competidores_por_dia, numerar_rodadas, _atribuicoes,
+    Cronograma, Resultado, competidores_por_dia, numerar_rodadas, multiplos_locais, _atribuicoes,
 )
 
 EXPORT_URL = "https://www.worldcubeassociation.org/export/results/v2/tsv"
@@ -135,6 +135,8 @@ def main():
     comps = dias_competicao(comps)
     pais = "country_id" if "country_id" in comps else "countryId"
     comps = comps[["id", "name", pais, "start", "days"]].rename(columns={pais: "country"})
+    # Competições em vários locais (XA, XE, XM, XO, XS...) não entram na simulação
+    comps = comps[~comps["country"].map(multiplos_locais)]
 
     print("Lendo resultados...", flush=True)
     res = ler(z, "results", usecols=["id", "competition_id", "event_id", "round_type_id", "person_id"],
