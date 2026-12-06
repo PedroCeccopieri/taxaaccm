@@ -53,16 +53,6 @@ print(calculate("PartageOpen2026").resumo())
 s = simulacao(2, 75, base=carregar_base(), pais="Brazil", desde=2022)
 ```
 
-## Publicar o site (uma vez só)
-
-1. **Settings → Pages → Build and deployment**: *Deploy from a branch*, branch `main`, pasta `/docs`.
-2. **Settings → Actions → General → Workflow permissions**: marque *Read and write permissions*
-   (a Action faz commit da base).
-3. **Actions → “Atualizar base da simulação” → Run workflow.** Competições de 1 dia são calculadas na hora;
-   as de vários dias precisam baixar o cronograma de cada uma (limitado a 1500 por execução para não
-   sobrecarregar a WCA). Rode algumas vezes, ou deixe a execução diária completar a base — o resultado
-   fica em cache e cada execução só busca as competições novas.
-
 ## Testes
 
 ```bash
